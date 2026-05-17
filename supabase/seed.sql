@@ -1,0 +1,3 @@
+-- Seed entrypoint for Supabase local reset.
+-- Initial production-safe defaults currently live in migrations/001_initial_schema.sql.
+-- Move non-schema seed data here when the project needs larger dummy datasets.

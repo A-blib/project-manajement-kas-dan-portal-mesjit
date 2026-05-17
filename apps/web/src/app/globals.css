@@ -1,0 +1,138 @@
+@import "tailwindcss";
+
+:root {
+  --background: #f8fafc;
+  --foreground: #0f172a;
+  --primary: #065f46;
+  --secondary: #0f172a;
+  --accent: #d4af37;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-inter);
+  --font-heading: var(--font-poppins);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  background: var(--background);
+}
+
+body {
+  min-height: 100vh;
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-inter), Arial, Helvetica, sans-serif;
+}
+
+a,
+button {
+  transition-duration: 220ms;
+}
+
+button {
+  cursor: pointer;
+}
+
+summary::-webkit-details-marker {
+  display: none;
+}
+
+.section-eyebrow {
+  color: var(--primary);
+  font-size: 0.78rem;
+  font-weight: 800;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+}
+
+.section-title {
+  margin-top: 0.75rem;
+  color: var(--secondary);
+  font-family: var(--font-poppins), Arial, Helvetica, sans-serif;
+  font-size: clamp(2rem, 4vw, 3rem);
+  font-weight: 800;
+  line-height: 1.12;
+}
+
+.section-copy {
+  margin-top: 1rem;
+  max-width: 42rem;
+  color: #475569;
+  font-size: 1.05rem;
+  line-height: 1.8;
+}
+
+.hamburger-lines,
+.hamburger-lines::before,
+.hamburger-lines::after {
+  display: block;
+  width: 18px;
+  height: 2px;
+  border-radius: 999px;
+  background: var(--secondary);
+  content: "";
+  transition: transform 220ms ease, opacity 220ms ease;
+}
+
+.hamburger-lines {
+  position: relative;
+}
+
+.hamburger-lines::before {
+  position: absolute;
+  top: -6px;
+}
+
+.hamburger-lines::after {
+  position: absolute;
+  top: 6px;
+}
+
+details[open] .hamburger-lines {
+  background: transparent;
+}
+
+details[open] .hamburger-lines::before {
+  transform: translateY(6px) rotate(45deg);
+}
+
+details[open] .hamburger-lines::after {
+  transform: translateY(-6px) rotate(-45deg);
+}
+
+.animate-fade-up {
+  animation: fade-up 700ms ease both;
+}
+
+.animation-delay-150 {
+  animation-delay: 150ms;
+}
+
+@keyframes fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+  }
+}

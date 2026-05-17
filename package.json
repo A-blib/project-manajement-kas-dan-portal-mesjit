@@ -2,22 +2,21 @@
   "name": "system-mosque",
   "version": "0.1.0",
   "private": true,
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
   "scripts": {
-    "dev": "next dev",
-    "build": "next build",
-    "start": "next start",
-    "lint": "eslint"
+    "dev": "npm run dev --workspace @system-mosque/web",
+    "build": "npm run build --workspace @system-mosque/web",
+    "start": "npm run start --workspace @system-mosque/web",
+    "lint": "npm run lint --workspace @system-mosque/web",
+    "api:dev": "npm run dev --workspace @system-mosque/api",
+    "supabase:link": "supabase link",
+    "supabase:push": "supabase db push",
+    "supabase:setup-superadmin": "node --env-file=.env.local scripts/setup-superadmin.mjs"
   },
   "dependencies": {
-    "next": "16.2.6",
-    "react": "19.2.4",
-    "react-dom": "19.2.4"
-  },
-  "devDependencies": {
-    "@tailwindcss/postcss": "^4",
-    "babel-plugin-react-compiler": "1.0.0",
-    "eslint": "^9",
-    "eslint-config-next": "16.2.6",
-    "tailwindcss": "^4"
+    "@supabase/supabase-js": "^2.105.4"
   }
 }

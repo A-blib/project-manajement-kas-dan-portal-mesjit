@@ -1,0 +1,17 @@
+{
+  "name": "@system-mosque/api",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "node src/index.js",
+    "start": "node src/index.js",
+    "lint": "echo \"apps/api: no lint target yet\""
+  },
+  "dependencies": {
+    "@system-mosque/auth": "*",
+    "@system-mosque/config": "*",
+    "@system-mosque/types": "*",
+    "@system-mosque/utils": "*"
+  }
+}
